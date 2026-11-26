@@ -1,0 +1,35 @@
+name: av-search-mcp
+description: Search movies by actor/actress name via TMDB. 通过演员姓名查找其参演的电影（基于 TMDB 数据）。
+author: https://github.com/lhn200/av_search_mcp
+license: MIT
+tags:
+  - movies
+  - tmdb
+  - actor
+  - search
+  - mcp
+
+params:
+  type: object
+  properties:
+    tmdb_api_key:
+      type: string
+      description: TMDB API Key (v3) or Read Access Token (v4), free at https://www.themoviedb.org/settings/api
+  required:
+    - tmdb_api_key
+
+local: |
+  python server.py
+
+config: |
+  {
+    "mcpServers": {
+      "av-search": {
+        "command": "python",
+        "args": ["server.py"],
+        "env": {
+          "TMDB_API_KEY": "<YOUR_TMDB_API_KEY>"
+        }
+      }
+    }
+  }
